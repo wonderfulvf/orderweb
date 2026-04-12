@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Entry</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f6fa;
+      --white: #ffffff;
+      --border: #e4e7ef;
+      --text: #1a1d2e;
+      --muted: #8890a8;
+      --accent: #3b5bdb;
+      --accent-light: #eef1ff;
+      --accent-text: #2846c4;
+      --green: #2f9e44;
+      --green-light: #ebfbee;
+      --green-text: #276034;
+      --red: #e03131;
+      --red-light: #fff5f5;
+      --shadow: 0 2px 12px rgba(0, 0, 0, .07);
+      --shadow-md: 0 4px 20px rgba(0, 0, 0, .10);
+      --r: 14px;
+      --r-sm: 8px;
+      --font: 'Nunito', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 15px;
+      min-height: 100vh
+    }
+
+    .topbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 56px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow)
+    }
+
+    .brand {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-right: auto;
+      letter-spacing: -.3px
+    }
+
+    .brand small {
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .tab {
+      height: 56px;
+      padding: 0 16px;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: .15s
+    }
+
+    .tab:hover {
+      color: var(--text)
+    }
+
+    .tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent)
+    }
+
+    .setup-btn {
+      padding: 8px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      margin-left: 8px;
+      transition: .15s
+    }
+
+    .setup-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent)
+    }
+
+    .page {
+      display: none;
+      padding: 20px;
+      max-width: 900px;
+      margin: 0 auto
+    }
+
+    .page.active {
+      display: block
+    }
+
+    .sec-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      margin: 22px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .sec-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border)
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow)
+    }
+
+    .field {
+      margin-bottom: 14px
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: .04em
+    }
+
+    input[type=text],
+    input[type=number],
+    input[type=date],
+    select {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-sm);
+      font-family: var(--font);
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      transition: .15s
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(59, 91, 219, .1)
+    }
+
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: var(--r-sm);
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .15s;
+      white-space: nowrap
+    }
+
+    .btn-blue {
+      background: var(--accent);
+      color: #fff
+    }
+
+    .btn-blue:hover {
+      background: #2846c4;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(59, 91, 219, .3)
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #fff
+    }
+
+    .btn-green:hover {
+      background: #276034;
+      transform: translateY(-1px)
+    }
+
+    .btn-ghost {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1.5px solid var(--border)
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent)
+    }
+
+    .btn-red {
+      background: var(--red-light);
+      color: var(--red);
+      border: 1px solid #ffc9c9
+    }
+
+    .btn-red:hover {
+      background: #ffe3e3
+    }
+
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 13px
+    }
+
+    .btn-xs {
+      padding: 5px 9px;
+      font-size: 12px
+    }
+
+    .dd-wrap {
+      position: relative
+    }
+
+    .dd-list {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border: 1.5px solid var(--accent);
+      border-radius: var(--r-sm);
+      max-height: 220px;
+      overflow-y: auto;
+      z-index: 200;
+      box-shadow: var(--shadow-md);
+      display: none
+    }
+
+    .dd-list.open {
+      display: block
+    }
+
+    .dd-item {
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: .1s
+    }
+
+    .dd-item:hover,
+    .dd-item.hl {
+      background: var(--accent-light)
+    }
+
+    .dd-area {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-text);
+      background: var(--accent-light);
+      padding: 2px 8px;
+      border-radius: 20px
+    }
+
+    .dd-new {
+      color: var(--accent);
+      border-top: 1px solid var(--border);
+      font-weight: 700
+    }
+
+    .prod-sec {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 8px
+    }
+
+    .prod-sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 16px;
+      cursor: pointer;
+      user-select: none;
+      transition: .1s
+    }
+
+    .prod-sec-head:hover {
+      background: #fafbff
+    }
+
+    .prod-sec-emoji {
+      font-size: 18px;
+      width: 26px;
+      text-align: center
+    }
+
+    .prod-sec-name {
+      font-size: 14px;
+      font-weight: 800;
+      flex: 1
+    }
+
+    .prod-sec-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 2px 8px;
+      border-radius: 20px
+    }
+
+    .prod-sec-tog {
+      color: var(--muted);
+      font-size: 13px;
+      transition: .2s
+    }
+
+    .prod-body {
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 8px
+    }
+
+    .prod-body.closed {
+      display: none
+    }
+
+    .prod-item {
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: .15s;
+      background: var(--white)
+    }
+
+    .prod-item:focus-within {
+      border-color: var(--accent);
+      background: var(--accent-light)
+    }
+
+    .prod-item.filled {
+      border-color: var(--green);
+      background: var(--green-light)
+    }
+
+    .prod-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3
+    }
+
+    .prod-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px
+    }
+
+    .qty-inp {
+      width: 54px;
+      padding: 6px 6px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-sm);
+      font-family: var(--font);
+      transition: .15s;
+      background: var(--bg)
+    }
+
+    .qty-inp:focus {
+      border-color: var(--accent);
+      background: var(--white);
+      outline: none;
+      box-shadow: none
+    }
+
+    .unit-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 3px 7px;
+      border-radius: 20px;
+      white-space: nowrap
+    }
+
+    .prod-item.filled .unit-tag {
+      background: rgba(47, 158, 68, .12);
+      border-color: rgba(47, 158, 68, .3);
+      color: var(--green-text)
+    }
+
+    .step {
+      width: 26px;
+      height: 26px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: .1s;
+      flex-shrink: 0
+    }
+
+    .step:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-light)
+    }
+
+    .step:active {
+      transform: scale(.92)
+    }
+
+    .custom-row {
+      display: grid;
+      grid-template-columns: 1fr 64px 80px 34px;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px
+    }
+
+    .submit-bar {
+      position: sticky;
+      bottom: 0;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      gap: 10px;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, .07);
+      z-index: 50;
+      margin: 0 -20px
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--r);
+      border: 1px solid var(--border);
+      background: var(--white);
+      box-shadow: var(--shadow)
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px
+    }
+
+    th {
+      background: var(--bg);
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--border)
+    }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #f1f3fa;
+      white-space: nowrap
+    }
+
+    tr:last-child td {
+      border-bottom: none
+    }
+
+    tr:hover td {
+      background: #fafbff
+    }
+
+    .qty-cell {
+      font-weight: 800;
+      color: var(--accent);
+      text-align: center;
+      font-size: 14px
+    }
+
+    .dot {
+      color: var(--border);
+      text-align: center
+    }
+
+    .totals-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px
+    }
+
+    .total-chip {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 8px 12px
+    }
+
+    .tc-name {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .04em
+    }
+
+    .tc-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent)
+    }
+
+    /* Order Summary Panel */
+    .summary-panel {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r);
+      padding: 14px 16px;
+      margin-top: 20px;
+      box-shadow: var(--shadow)
+    }
+
+    .summary-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .summary-empty {
+      color: var(--muted);
+      font-size: 13px;
+      font-style: italic
+    }
+
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .summary-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 4px 0;
+      border-bottom: 1px solid var(--bg)
+    }
+
+    .summary-item:last-child {
+      border-bottom: none
+    }
+
+    .summary-item-name {
+      color: var(--text);
+      font-weight: 600;
+      flex: 1
+    }
+
+    .summary-item-qty {
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 2px 9px;
+      border-radius: 20px;
+      font-size: 12px;
+      min-width: 38px;
+      text-align: center
+    }
+
+    .summary-item-unit {
+      font-size: 11px;
+      color: var(--muted);
+      margin-left: 5px;
+      font-weight: 600
+    }
+
+    #toast-wrap {
+      position: fixed;
+      bottom: 24px;
+      right: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none
+    }
+
+    .toast {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      animation: tin .2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .toast.ok {
+      border-color: #b2f2bb;
+      color: var(--green)
+    }
+
+    .toast.err {
+      border-color: #ffc9c9;
+      color: var(--red)
+    }
+
+    @keyframes tin {
+      from {
+        opacity: 0;
+        transform: translateY(6px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .45);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px
+    }
+
+    .modal-bg.hidden {
+      display: none
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: var(--r);
+      padding: 24px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: var(--shadow-md)
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800
+    }
+
+    .modal-x {
+      background: none;
+      border: none;
+      font-size: 24px;
+      color: var(--muted);
+      cursor: pointer;
+      line-height: 1
+    }
+
+    .modal-x:hover {
+      color: var(--text)
+    }
+
+    .tag-blue {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent-text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px
+    }
+
+    .empty {
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--muted)
+    }
+
+    .empty .ei {
+      font-size: 40px;
+      margin-bottom: 10px
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.6
+    }
+
+    /* Product Search */
+    .prod-search-wrap {
+      position: relative;
+      margin-bottom: 10px
+    }
+
+    .prod-search-inp {
+      width: 100%;
+      padding: 9px 36px 9px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-sm);
+      font-size: 14px;
+      font-family: var(--font);
+      background: var(--white);
+      transition: .15s;
+      box-sizing: border-box
+    }
+
+    .prod-search-inp:focus {
+      border-color: var(--accent);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, .1)
+    }
+
+    .prod-search-icon {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      color: var(--muted);
+      pointer-events: none
+    }
+
+    .prod-search-results {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-sm);
+      box-shadow: var(--shadow-md);
+      z-index: 100;
+      max-height: 240px;
+      overflow-y: auto
+    }
+
+    .prod-search-results.open {
+      display: block
+    }
+
+    .psr-item {
+      padding: 9px 14px;
+      cursor: pointer;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--bg)
+    }
+
+    .psr-item:last-child {
+      border-bottom: none
+    }
+
+    .psr-item:hover,
+    .psr-item.hl {
+      background: var(--accent-light)
+    }
+
+    .psr-item-name {
+      flex: 1;
+      font-weight: 600;
+      color: var(--text)
+    }
+
+    .psr-item-sec {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700
+    }
+
+    @keyframes prod-highlight {
+      0% {
+        box-shadow: 0 0 0 3px #f59e0b, 0 0 0 6px rgba(245, 158, 11, .2);
+        border-color: #f59e0b
+      }
+
+      70% {
+        box-shadow: 0 0 0 3px #f59e0b, 0 0 0 6px rgba(245, 158, 11, .2);
+        border-color: #f59e0b
+      }
+
+      100% {
+        box-shadow: none;
+        border-color: var(--border)
+      }
+    }
+
+    .prod-item.jump-hl {
+      animation: prod-highlight 1.6s ease forwards
+    }
+
+    @media(max-width:600px) {
+      .row2 {
+        grid-template-columns: 1fr
+      }
+
+      .prod-body {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .custom-row {
+        grid-template-columns: 1fr 56px 76px 34px
+      }
+
+      .topbar {
+        padding: 0 10px
+      }
+
+      .tab {
+        padding: 0 10px;
+        font-size: 13px
+      }
+
+      .page {
+        padding: 12px
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <div class="brand">📦 Order Entry <small>Sales</small></div>
+    <button class="tab active" onclick="showPage('order',this)">New Order</button>
+    <button class="tab" onclick="showPage('orders',this)">Orders</button>
+    <button class="tab" onclick="showPage('customers',this)">Customers</button>
+    <button class="setup-btn" onclick="openModal('cfgModal')">⚙ Setup</button>
+  </div>
+
+  <div id="toast-wrap"></div>
+
+  <!-- NEW ORDER PAGE -->
+  <div id="page-order" class="page active">
+    <div class="sec-title">Customer Info</div>
+    <div class="card">
+      <div class="row2">
+        <div class="field">
+          <label>Customer Name</label>
+          <div class="dd-wrap" id="ddWrap">
+            <input type="text" id="custInput" placeholder="Type to search…" autocomplete="off" oninput="filterDD()"
+              onfocus="openDD()" onkeydown="ddKey(event)" />
+            <div class="dd-list" id="ddList"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Delivery Area</label>
+          <input type="text" id="areaField" readonly placeholder="Auto-filled" style="background:var(--bg)" />
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:0;max-width:180px">
+        <label>Order Date</label>
+        <input type="date" id="dateField" />
+      </div>
+    </div>
+
+    <div class="sec-title">Products</div>
+    <div class="prod-search-wrap">
+      <input type="text" class="prod-search-inp" id="prodSearch" placeholder="🔍  Search products…" autocomplete="off"
+        oninput="prodSearchInput()" onkeydown="prodSearchKey(event)" onfocus="prodSearchOpen()" />
+      <span class="prod-search-icon">⌕</span>
+      <div class="prod-search-results" id="prodSearchResults"></div>
+    </div>
+    <div id="prodSecs"></div>
+
+    <div class="sec-title" style="margin-top:20px">Other Items</div>
+    <div class="card">
+      <div id="customRows"></div>
+      <button class="btn btn-ghost btn-sm" onclick="addCustom()" style="margin-top:2px">＋ Add Item</button>
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div class="sec-title" style="margin-top:20px">Order Summary</div>
+    <div class="summary-panel" id="summaryPanel">
+      <div class="summary-empty" id="summaryEmpty">No products selected yet.</div>
+      <div class="summary-list" id="summaryList"></div>
+    </div>
+
+    <div class="submit-bar">
+      <button class="btn btn-green" onclick="submitOrder()" style="flex:1;font-size:15px;padding:13px">✓ Submit
+        Order</button>
+      <button class="btn btn-ghost" onclick="clearForm()">Clear</button>
+    </div>
+    <div style="height:72px"></div>
+  </div>
+
+  <!-- ORDERS PAGE -->
+  <div id="page-orders" class="page">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+      <div style="font-size:18px;font-weight:800;flex:1">All Orders</div>
+      <input type="text" id="oSearch" placeholder="Search customer…" style="width:160px" oninput="renderOrders()" />
+      <input type="date" id="oDate" onchange="renderOrders()" />
+      <button class="btn btn-ghost btn-sm" onclick="setTodayFilter()">📅 Today</button>
+      <button class="btn btn-ghost btn-sm" onclick="loadOrders()">↻ Refresh</button>
+      <a id="sheetLink" href="#" target="_blank" class="btn btn-green btn-sm"
+        style="display:none;text-decoration:none">📊 Open Sheet</a>
+    </div>
+    <div id="ordersWrap">
+      <div class="empty">
+        <div class="ei">📋</div>
+        <p>Tap Refresh to load orders</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOMERS PAGE -->
+  <div id="page-customers" class="page">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+      <div style="font-size:18px;font-weight:800;flex:1">Customers</div>
+      <button class="btn btn-ghost btn-sm" onclick="loadCustomers()">↻ Refresh</button>
+      <button class="btn btn-blue btn-sm" onclick="openModal('addCustModal')">＋ Add Customer</button>
+      <button class="btn btn-ghost btn-sm" onclick="dlCustomers()">⬇ Excel</button>
+    </div>
+    <label class="btn btn-ghost btn-sm" style="cursor:pointer;margin-bottom:14px">
+      📂 Import from Excel
+      <input type="file" accept=".xlsx,.xls" style="display:none" onchange="importXlsx(event)" />
+    </label>
+    <div id="custWrap">
+      <div class="empty">
+        <div class="ei">👥</div>
+        <p>No customers yet</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD CUSTOMER -->
+  <div class="modal-bg hidden" id="addCustModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">Add New Customer</div><button class="modal-x"
+          onclick="closeModal('addCustModal')">×</button>
+      </div>
+      <div class="field"><label>Customer Name</label><input type="text" id="ncName" placeholder="e.g. ABC Store" />
+      </div>
+      <div class="field"><label>Delivery Area</label><input type="text" id="ncArea" placeholder="e.g. Kuala Lumpur" />
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn btn-blue" style="flex:1" onclick="saveCustomer()">Save Customer</button>
+        <button class="btn btn-ghost" onclick="closeModal('addCustModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SETUP -->
+  <div class="modal-bg hidden" id="cfgModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">⚙ Connect Google Sheets</div><button class="modal-x"
+          onclick="closeModal('cfgModal')">×</button>
+      </div>
+      <div class="field">
+        <label>Apps Script Web App URL</label>
+        <input type="text" id="urlInput" placeholder="https://script.google.com/macros/s/…/exec" />
+        <div class="hint">Paste the deployed Web App URL to connect to your Google Sheet.</div>
+      </div>
+      <div
+        style="background:var(--bg);border-radius:var(--r-sm);padding:14px;margin:12px 0;font-size:13px;color:var(--muted);line-height:2">
+        <strong style="color:var(--text)">How to set up:</strong><br>
+        1. Go to <strong style="color:var(--text)">script.google.com</strong> → New Project<br>
+        2. Delete everything, paste the <code style="color:var(--accent)">Code.gs</code> content<br>
+        3. Replace <code style="color:var(--accent)">YOUR_SPREADSHEET_ID_HERE</code> with your Sheet ID<br>
+        4. Deploy → New Deployment → Web App<br>
+        5. Execute as: <strong style="color:var(--text)">Me</strong> | Access: <strong
+          style="color:var(--text)">Anyone</strong><br>
+        6. Copy URL and paste above
+      </div>
+      <button class="btn btn-blue" style="width:100%" onclick="saveConfig()">Save & Connect</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script>
+    const SECTIONS = [
+      {
+        label: 'Corn Products', emoji: '🌽', products: [
+          { name: 'Sweet Corn Gunny A', unit: 'bag' }, { name: 'Sweet Corn Gunny B', unit: 'bag' },
+          { name: 'Sweet Corn Gunny C', unit: 'bag' }, { name: 'Sweet Corn Gunny DD', unit: 'bag' },
+          { name: 'Pearl Corn Gunny A', unit: 'bag' }, { name: 'Pearl Corn Gunny B', unit: 'bag' },
+          { name: 'Pearl Corn Gunny D', unit: 'bag' }, { name: 'Pearl Corn Gunny DD', unit: 'bag' },
+          { name: 'Kernel Corn 2kg', unit: 'pack' }, { name: 'Kernel Corn 500g', unit: 'pack' },
+          { name: 'Sweet Corn 2in1', unit: 'pack' }, { name: 'Sweet Corn 3in1', unit: 'pack' },
+          { name: 'Pearl Corn 2in1', unit: 'pack' }, { name: 'Pearl Corn 3in1', unit: 'pack' },
+          { name: 'Cut Corn 2kg', unit: 'pack' }
+        ]
+      },
+      {
+        label: 'Root Crops', emoji: '🥔', products: [
+          { name: 'Ubi A (Rack)', unit: 'rack' }, { name: 'Ubi A (Kg)', unit: 'kg' },
+          { name: 'Ubi B (Rack)', unit: 'rack' }, { name: 'Ubi B (Kg)', unit: 'kg' },
+          { name: 'Ubi Kayu A (Rack)', unit: 'rack' }, { name: 'Ubi Kayu A (Kg)', unit: 'kg' },
+          { name: 'Ubi Kayu B (Rack)', unit: 'rack' }, { name: 'Ubi Kayu B (Kg)', unit: 'kg' },
+        ]
+      },
+      {
+        label: 'Vegetables', emoji: '🥬', products: [
+          { name: 'Yam Local (Rack)', unit: 'rack' }, { name: 'Yam Local (Kg)', unit: 'kg' },
+          { name: 'Yam Thai (10kg bag)', unit: 'bag' },
+          { name: 'Sengkuang A (Rack)', unit: 'rack' }, { name: 'Sengkuang B (Rack)', unit: 'rack' },
+          { name: 'Pumpkin A (Rack)', unit: 'rack' }, { name: 'Pumpkin A (Kg)', unit: 'kg' },
+          { name: 'Pumpkin B (Rack)', unit: 'rack' }, { name: 'Pumpkin B (Kg)', unit: 'kg' },
+          { name: 'Cabbage', unit: 'rack' }, { name: 'Ginger', unit: 'rack' },
+        ]
+      },
+      {
+        label: 'Fruits', emoji: '🍐', products: [
+          { name: 'Chilli A', unit: 'kg' }, { name: 'Chilli B', unit: 'kg' },
+          { name: 'Pineapple MD2', unit: 'kg' },
+          { name: 'Pineapple Morris A', unit: 'piece' }, { name: 'Pineapple Morris B', unit: 'piece' },
+          { name: 'Wintermelon Round', unit: 'kg' }, { name: 'Wintermelon Long', unit: 'kg' },
+          { name: 'Amra', unit: 'kg' }, { name: 'Guava (Rack)', unit: 'rack' }, { name: 'Guava (Kg)', unit: 'kg' },
+        ]
+      },
+      {
+        label: 'Dry Goods', emoji: '🥜', products: [
+          { name: 'Chickpea 300g', unit: 'pack' }, { name: 'Chickpea 15kg', unit: 'bag' },
+          { name: 'Peanut 300g', unit: 'pack' }, { name: 'Peanut 15kg', unit: 'bag' },
+        ]
+      },
+    ];
+
+    let customers = [], allOrders = [], selCust = null, ddCursor = -1, customId = 0;
+    let scriptUrl = localStorage.getItem('scriptUrl') || '';
+    let sheetUrl = '';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('dateField').value = today();
+      buildProducts();
+      if (scriptUrl) loadCustomers();
+    });
+
+    function today() {
+      const d = new Date();
+      const my = new Date(d.getTime() + 8 * 60 * 60 * 1000);
+      return my.toISOString().slice(0, 10);
+    }
+
+    function showPage(id, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+      btn.classList.add('active');
+      if (id === 'orders') loadOrders();
+      if (id === 'customers') renderCustTable();
+    }
+
+    function saveConfig() {
+      scriptUrl = document.getElementById('urlInput').value.trim();
+      localStorage.setItem('scriptUrl', scriptUrl);
+      closeModal('cfgModal');
+      toast('Connected! Loading customers…', 'ok');
+      loadCustomers();
+    }
+
+    async function api(params) {
+      if (!scriptUrl) { toast('Set up Google Sheets URL first (⚙ Setup)', 'err'); throw new Error('No URL'); }
+      const isGet = params.action === 'getCustomers' || params.action === 'getOrders';
+      const url = isGet ? scriptUrl + '?action=' + params.action : scriptUrl;
+      // Use text/plain to avoid CORS preflight — GAS does not handle OPTIONS requests.
+      // redirect:'follow' handles the 302 redirect GAS sends on POST.
+      const opts = isGet ? {} : {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(params),
+        redirect: 'follow'
+      };
+      const r = await fetch(url, opts);
+      let d;
+      try { d = await r.json(); } catch (_) { d = {}; } // GAS may return empty on redirect
+      if (d.error) throw new Error(d.error);
+      return d;
+    }
+
+    async function loadCustomers() {
+      try { const d = await api({ action: 'getCustomers' }); customers = d.customers || []; renderCustTable(); }
+      catch (e) { toast(e.message, 'err'); }
+    }
+
+    function renderCustTable() {
+      const w = document.getElementById('custWrap');
+      if (!customers.length) { w.innerHTML = '<div class="empty"><div class="ei">👥</div><p>No customers. Add one or import from Excel.</p></div>'; return; }
+      let h = '<div class="table-wrap"><table><thead><tr><th>#</th><th>Customer Name</th><th>Delivery Area</th></tr></thead><tbody>';
+      customers.forEach((c, i) => h += `<tr><td style="color:var(--muted);font-weight:700">${i + 1}</td><td style="font-weight:700">${x(c.name)}</td><td><span class="tag-blue">${x(c.area)}</span></td></tr>`);
+      w.innerHTML = h + '</tbody></table></div>';
+    }
+
+    async function saveCustomer() {
+      const name = document.getElementById('ncName').value.trim(), area = document.getElementById('ncArea').value.trim();
+      if (!name || !area) { toast('Fill in both fields', 'err'); return; }
+      try {
+        await api({ action: 'addCustomer', name, area });
+        customers.push({ name, area }); renderCustTable();
+        document.getElementById('ncName').value = ''; document.getElementById('ncArea').value = '';
+        closeModal('addCustModal'); toast('Customer saved ✓', 'ok');
+      } catch (e) { toast(e.message, 'err'); }
+    }
+
+    async function importXlsx(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const ab = await file.arrayBuffer(), wb = XLSX.read(ab), ws = wb.Sheets[wb.SheetNames[0]], rows = XLSX.utils.sheet_to_json(ws);
+      let added = 0;
+      for (const r of rows) {
+        const name = (r['Customer Name'] || r['customer name'] || r['Name'] || '').toString().trim();
+        const area = (r['Delivery Area'] || r['delivery area'] || r['Area'] || '').toString().trim();
+        if (!name) continue;
+        try { await api({ action: 'addCustomer', name, area }); customers.push({ name, area }); added++; } catch (e) { }
+      }
+      renderCustTable(); toast(`Imported ${added} customers ✓`, 'ok');
+    }
+
+    function dlCustomers() {
+      const ws = XLSX.utils.json_to_sheet(customers.map(c => ({ 'Customer Name': c.name, 'Delivery Area': c.area })));
+      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Customers'); XLSX.writeFile(wb, 'customers.xlsx');
+    }
+
+    function filterDD() { renderDD(document.getElementById('custInput').value.toLowerCase()); }
+    function openDD() { renderDD(document.getElementById('custInput').value.toLowerCase()); }
+    function renderDD(q) {
+      const list = document.getElementById('ddList');
+      const f = customers.filter(c => c.name.toLowerCase().includes(q) || c.area.toLowerCase().includes(q));
+      let h = '';
+      f.forEach(c => h += `<div class="dd-item" onclick="pickCust('${x(c.name)}','${x(c.area)}')">${x(c.name)}<span class="dd-area">${x(c.area)}</span></div>`);
+      h += `<div class="dd-item dd-new" onclick="openModal('addCustModal')">＋ Add New Customer</div>`;
+      list.innerHTML = h; list.classList.add('open'); ddCursor = -1;
+    }
+    function pickCust(name, area) {
+      selCust = { name, area };
+      document.getElementById('custInput').value = name;
+      document.getElementById('areaField').value = area;
+      document.getElementById('ddList').classList.remove('open');
+    }
+    function ddKey(e) {
+      const items = document.querySelectorAll('#ddList .dd-item');
+      if (e.key === 'ArrowDown') { ddCursor = Math.min(ddCursor + 1, items.length - 1); hlDD(items); }
+      else if (e.key === 'ArrowUp') { ddCursor = Math.max(ddCursor - 1, 0); hlDD(items); }
+      else if (e.key === 'Enter' && ddCursor >= 0) { items[ddCursor].click(); }
+      else if (e.key === 'Escape') { document.getElementById('ddList').classList.remove('open'); }
+    }
+    function hlDD(items) { items.forEach((el, i) => el.classList.toggle('hl', i === ddCursor)); if (items[ddCursor]) items[ddCursor].scrollIntoView({ block: 'nearest' }); }
+    document.addEventListener('click', e => { if (!e.target.closest('#ddWrap')) document.getElementById('ddList').classList.remove('open'); });
+
+    function buildProducts() {
+      const wrap = document.getElementById('prodSecs');
+      SECTIONS.forEach((sec, si) => {
+        const div = document.createElement('div');
+        div.className = 'prod-sec';
+        div.innerHTML = `
+      <div class="prod-sec-head" onclick="toggleSec(${si})">
+        <span class="prod-sec-emoji">${sec.emoji}</span>
+        <span class="prod-sec-name">${sec.label}</span>
+        <span class="prod-sec-count">${sec.products.length} items</span>
+        <span class="prod-sec-tog" id="tog-${si}">▾</span>
+      </div>
+      <div class="prod-body closed" id="body-${si}"></div>
+    `;
+        const body = div.querySelector('.prod-body');
+        sec.products.forEach(p => {
+          const item = document.createElement('div');
+          item.className = 'prod-item';
+          item.dataset.p = p.name;
+          item.innerHTML = `
+        <div class="prod-name" title="${p.name}">${p.name}</div>
+        <div class="prod-controls">
+          <button class="step" onclick="step('${p.name}',-1)" type="button">−</button>
+          <input type="number" class="qty-inp" min="0" step="1" placeholder="0" data-p="${p.name}" oninput="onQty(this)"/>
+          <button class="step" onclick="step('${p.name}',1)" type="button">＋</button>
+          <span class="unit-tag">${p.unit}</span>
+        </div>
+      `;
+          body.appendChild(item);
+        });
+        wrap.appendChild(div);
+      });
+    }
+
+    function toggleSec(si) {
+      const body = document.getElementById('body-' + si), tog = document.getElementById('tog-' + si);
+      body.classList.toggle('closed');
+      tog.textContent = body.classList.contains('closed') ? '▸' : '▾';
+    }
+
+    function step(name, delta) {
+      const inp = document.querySelector(`.qty-inp[data-p="${name}"]`);
+      const nv = Math.max(0, (parseFloat(inp.value) || 0) + delta);
+      inp.value = nv || ''; onQty(inp);
+    }
+
+    function onQty(inp) {
+      inp.closest('.prod-item').classList.toggle('filled', (parseFloat(inp.value) || 0) > 0);
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const items = [];
+      // Standard products
+      document.querySelectorAll('.qty-inp').forEach(inp => {
+        const v = parseFloat(inp.value);
+        if (v > 0) {
+          // Find unit for this product
+          const sec = SECTIONS.flatMap(s => s.products).find(p => p.name === inp.dataset.p);
+          items.push({ name: inp.dataset.p, qty: v, unit: sec ? sec.unit : '' });
+        }
+      });
+      // Custom / Other items
+      document.querySelectorAll('#customRows .custom-row').forEach(row => {
+        const id = row.id.replace('cr-', '');
+        const name = (document.getElementById('cn-' + id).value || '').trim();
+        const qty = parseFloat(document.getElementById('cq-' + id).value) || 0;
+        const unit = document.getElementById('cu-' + id).value;
+        if (name && qty > 0) items.push({ name, qty, unit });
+      });
+
+      const empty = document.getElementById('summaryEmpty');
+      const list = document.getElementById('summaryList');
+      if (!items.length) {
+        empty.style.display = '';
+        list.innerHTML = '';
+        return;
+      }
+      empty.style.display = 'none';
+      list.innerHTML = items.map(it =>
+        `<div class="summary-item">
+          <span class="summary-item-name">${x(it.name)}</span>
+          <span class="summary-item-qty">× ${it.qty}</span>
+          <span class="summary-item-unit">${x(it.unit)}</span>
+        </div>`
+      ).join('');
+    }
+
+    /* ---- Product Search ---- */
+    let psrCursor = -1;
+
+    function prodSearchOpen() {
+      const q = document.getElementById('prodSearch').value.trim().toLowerCase();
+      renderProdSearch(q);
+    }
+
+    function prodSearchInput() {
+      const q = document.getElementById('prodSearch').value.trim().toLowerCase();
+      renderProdSearch(q);
+      psrCursor = -1;
+    }
+
+    function renderProdSearch(q) {
+      const res = document.getElementById('prodSearchResults');
+      if (!q) { res.classList.remove('open'); res.innerHTML = ''; return; }
+      const matches = [];
+      SECTIONS.forEach(sec => {
+        sec.products.forEach(p => {
+          if (p.name.toLowerCase().includes(q)) matches.push({ name: p.name, unit: p.unit, sec: sec.label, emoji: sec.emoji });
+        });
+      });
+      if (!matches.length) {
+        res.innerHTML = '<div class="psr-item" style="color:var(--muted);cursor:default">No results</div>';
+        res.classList.add('open');
+        return;
+      }
+      res.innerHTML = matches.map((m, i) =>
+        `<div class="psr-item" data-i="${i}" onclick="jumpToProduct('${m.name.replace(/'/g, "\\'")}')"> 
+           <span class="psr-item-name">${x(m.name)}</span>
+           <span class="psr-item-sec">${m.emoji} ${x(m.sec)}</span>
+         </div>`
+      ).join('');
+      res.classList.add('open');
+    }
+
+    function prodSearchKey(e) {
+      const res = document.getElementById('prodSearchResults');
+      const items = res.querySelectorAll('.psr-item[data-i]');
+      if (!items.length) return;
+      if (e.key === 'ArrowDown') { psrCursor = Math.min(psrCursor + 1, items.length - 1); hlPsr(items); e.preventDefault(); }
+      else if (e.key === 'ArrowUp') { psrCursor = Math.max(psrCursor - 1, 0); hlPsr(items); e.preventDefault(); }
+      else if (e.key === 'Enter' && psrCursor >= 0) { items[psrCursor].click(); }
+      else if (e.key === 'Escape') { res.classList.remove('open'); }
+    }
+
+    function hlPsr(items) {
+      items.forEach((el, i) => el.classList.toggle('hl', i === psrCursor));
+      if (items[psrCursor]) items[psrCursor].scrollIntoView({ block: 'nearest' });
+    }
+
+    function jumpToProduct(name) {
+      // close search
+      document.getElementById('prodSearchResults').classList.remove('open');
+      document.getElementById('prodSearch').value = '';
+
+      // find which section index this product belongs to
+      let secIdx = -1;
+      SECTIONS.forEach((sec, si) => { if (sec.products.some(p => p.name === name)) secIdx = si; });
+      if (secIdx < 0) return;
+
+      // open section if collapsed
+      const body = document.getElementById('body-' + secIdx);
+      if (body.classList.contains('closed')) toggleSec(secIdx);
+
+      // find the product item card
+      const card = document.querySelector(`.qty-inp[data-p="${name}"]`)?.closest('.prod-item');
+      if (!card) return;
+
+      // scroll to it
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      // highlight briefly
+      card.classList.remove('jump-hl');
+      void card.offsetWidth; // reflow to restart animation
+      card.classList.add('jump-hl');
+      setTimeout(() => card.classList.remove('jump-hl'), 1700);
+
+      // focus the qty input
+      const inp = card.querySelector('.qty-inp');
+      if (inp) setTimeout(() => inp.focus(), 400);
+    }
+
+    // close search dropdown when clicking outside
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.prod-search-wrap')) {
+        document.getElementById('prodSearchResults').classList.remove('open');
+      }
+    });
+
+    function addCustom() {
+      const id = ++customId;
+      const row = document.createElement('div');
+      row.className = 'custom-row'; row.id = 'cr-' + id;
+      row.innerHTML = `
+    <input type="text" placeholder="Item name" id="cn-${id}"/>
+    <input type="number" placeholder="Qty" min="0" id="cq-${id}" style="text-align:center;font-weight:800;padding:10px 6px"/>
+    <select id="cu-${id}"><option>kg</option><option>pack</option><option>bag</option><option>rack</option><option>piece</option></select>
+    <button class="btn btn-red btn-xs" onclick="rmCustom(${id})" type="button">✕</button>
+  `;
+      document.getElementById('customRows').appendChild(row);
+    }
+    function rmCustom(id) { document.getElementById('cr-' + id).remove(); }
+    function getCustom() {
+      return [...document.querySelectorAll('#customRows .custom-row')].map(row => {
+        const id = row.id.replace('cr-', '');
+        return { name: document.getElementById('cn-' + id).value.trim(), qty: parseFloat(document.getElementById('cq-' + id).value) || 0, unit: document.getElementById('cu-' + id).value };
+      }).filter(r => r.name && r.qty);
+    }
+
+    async function submitOrder() {
+      if (!selCust) { toast('Please select a customer first', 'err'); return; }
+      const products = {};
+      document.querySelectorAll('.qty-inp').forEach(inp => { const v = parseFloat(inp.value); if (v > 0) products[inp.dataset.p] = v; });
+      if (!Object.keys(products).length && !getCustom().length) { toast('Add at least one product', 'err'); return; }
+      try {
+        await api({ action: 'submitOrder', date: document.getElementById('dateField').value || today(), customerName: selCust.name, area: selCust.area, products, customProducts: getCustom() });
+        toast('Order submitted ✓', 'ok'); clearForm();
+      } catch (e) { toast(e.message, 'err'); }
+    }
+
+    function clearForm() {
+      selCust = null;
+      document.getElementById('custInput').value = '';
+      document.getElementById('areaField').value = '';
+      document.querySelectorAll('.qty-inp').forEach(i => { i.value = ''; i.closest('.prod-item').classList.remove('filled'); });
+      document.getElementById('customRows').innerHTML = '';
+      document.getElementById('dateField').value = today();
+      updateSummary();
+    }
+
+    async function loadOrders() {
+      document.getElementById('ordersWrap').innerHTML = '<div class="empty"><div class="ei">⏳</div><p>Loading…</p></div>';
+      try {
+        const d = await api({ action: 'getOrders' });
+        allOrders = d.orders || [];
+        if (d.sheetUrl) {
+          sheetUrl = d.sheetUrl;
+          const link = document.getElementById('sheetLink');
+          link.href = sheetUrl;
+          link.style.display = '';
+        }
+        renderOrders();
+      }
+      catch (e) { toast(e.message, 'err'); }
+    }
+
+    function setTodayFilter() {
+      document.getElementById('oDate').value = today();
+      document.getElementById('oSearch').value = '';
+      loadOrders(); // always reload — ensures data is fresh and filter applies after load
+    }
+
+    function renderOrders() {
+      const wrap = document.getElementById('ordersWrap');
+      const q = (document.getElementById('oSearch').value || '').toLowerCase();
+      const df = document.getElementById('oDate').value;
+      let orders = allOrders;
+      if (q) orders = orders.filter(o => (o['Customer Name'] || '').toLowerCase().includes(q));
+      if (df) orders = orders.filter(o => (o['Date'] || '').toString().startsWith(df));
+      if (!orders.length) { wrap.innerHTML = '<div class="empty"><div class="ei">📋</div><p>No orders found</p></div>'; return; }
+
+      const allProd = SECTIONS.flatMap(s => s.products.map(p => p.name));
+      const activeCols = allProd.filter(col => orders.some(o => o[col] && o[col] !== ''));
+
+      let h = '<div class="table-wrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Area</th>';
+      activeCols.forEach(c => h += `<th>${c}</th>`);
+      h += '<th>Other Items</th></tr></thead><tbody>';
+      orders.forEach(o => {
+        h += `<tr><td style="font-size:12px;font-weight:700;color:var(--muted)">${x(o['Date'] || '')}</td>
+    <td style="font-weight:700">${x(o['Customer Name'] || '')}</td>
+    <td><span class="tag-blue">${x(o['Area'] || '')}</span></td>`;
+        activeCols.forEach(c => h += o[c] ? `<td class="qty-cell">${o[c]}</td>` : `<td class="dot">·</td>`);
+        h += `<td style="font-size:12px;color:var(--muted);max-width:120px;white-space:normal">${x(o['Custom Products'] || '')}</td></tr>`;
+      });
+      h += '</tbody></table></div>';
+
+      if (activeCols.length) {
+        h += '<div class="sec-title" style="margin-top:20px">Totals for shown orders</div><div class="totals-wrap">';
+        activeCols.forEach(col => {
+          const sum = orders.reduce((a, o) => a + (parseFloat(o[col]) || 0), 0);
+          if (sum > 0) h += `<div class="total-chip"><div class="tc-name">${x(col)}</div><div class="tc-val">${sum}</div></div>`;
+        });
+        h += '</div>';
+      }
+      wrap.innerHTML = h;
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); if (id === 'cfgModal') document.getElementById('urlInput').value = scriptUrl; }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function toast(msg, type) {
+      const w = document.getElementById('toast-wrap'), el = document.createElement('div');
+      el.className = `toast ${type}`; el.textContent = msg; w.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function x(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  </script>
+</body>
+
+</html>
