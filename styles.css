@@ -706,7 +706,7 @@
 
     /* Sidebar navigation styles are defined with the app shell above. */
 
-    @media (max-width: 760px) {
+    @media (max-width: 900px) {
       #appScreen.active { display:block; }
       .sidebar-toggle-btn { display:none; }
       .mobilebar {

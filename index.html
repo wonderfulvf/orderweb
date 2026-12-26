@@ -1163,7 +1163,7 @@ function onLoginSuccess() {
 
 function toggleSidebar() {
   const app = document.getElementById('appScreen');
-  const isMobile = window.matchMedia('(max-width: 760px)').matches;
+  const isMobile = window.matchMedia('(max-width: 900px)').matches;
   const open = isMobile
     ? app.classList.toggle('nav-open')
     : (app.classList.toggle('nav-collapsed'), !app.classList.contains('nav-collapsed'));
