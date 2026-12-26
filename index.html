@@ -59,7 +59,7 @@
   </div>
   <div class="sidebar-backdrop" onclick="closeSidebar()"></div>
   <aside class="sidebar" id="appSidebar" aria-label="Main navigation">
-    <button class="brand" type="button" onclick="switchTab('home')" aria-label="Go to home"><img class="brand-logo" src="company-logo.png" alt="" />WonderfulVF <small id="roleTag"></small></button>
+    <button class="brand" type="button" onclick="switchTab('home')" aria-label="Go to home"><img class="brand-logo" src="company-logo.png" alt="" />WonderfulVF</button>
     <div class="topbar-tabs" id="topbarTabs" style="display:none">
       <button class="topbar-tab" id="tabPurchaseOrder" onclick="switchTab('purchase')" style="display:none"><span class="nav-icon">🧾</span><span class="nav-label">Purchase Order</span></button>
       <button class="topbar-tab" id="tabPurHistory" onclick="switchTab('purHistory')" style="display:none"><span class="nav-icon">🕘</span><span class="nav-label">Purchase History</span></button>
@@ -1163,7 +1163,6 @@ function onLoginSuccess() {
   const role = S.user.role;
   const roleLabel = { admin:'Admin', worker:'Worker', sales:'Sales', account:'Account' };
   const roleText = roleLabel[role] || role;
-  document.getElementById('roleTag').textContent = roleText;
   document.getElementById('mobileRoleTag').textContent = roleText;
   document.getElementById('sidebarUserName').textContent = S.user.name || S.user.id || 'User';
   document.getElementById('sidebarUserRole').textContent = roleText;
