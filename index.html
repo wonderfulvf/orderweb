@@ -93,7 +93,7 @@
     <div class="home-wrap">
       <div class="home-welcome">
         <div class="home-eyebrow">WONDERFULVF WORKSPACE</div>
-        <h2 id="homeTitle">Welcome back</h2>
+        <h2 id="homeTitle">Welcome back, <span class="home-user-name" id="homeUserName"></span></h2>
         <p>Choose a section to get started.</p>
       </div>
       <div class="home-grid" id="homeCards" aria-label="Available sections"></div>
@@ -360,8 +360,8 @@
 
     <!-- Sub-tabs: Form / History -->
     <div class="pur-subtabs">
-      <button class="pur-subtab active" id="purTabForm" onclick="purSubTab('form')">📋 New Purchase</button>
-      <button class="pur-subtab" id="purTabHist" onclick="purSubTab('hist')">📂 History</button>
+      <button class="pur-subtab active" id="purTabForm" onclick="purSubTab('form')">New Purchase</button>
+      <button class="pur-subtab" id="purTabHist" onclick="purSubTab('hist')">History</button>
     </div>
 
     <!-- ── Form view ── -->
@@ -1215,7 +1215,7 @@ function renderHomeCards() {
     </button>
   `).join('');
   const name = (S.user?.name || S.user?.id || 'there').trim().split(/\s+/)[0];
-  document.getElementById('homeTitle').textContent = `Welcome back, ${name}`;
+  document.getElementById('homeUserName').textContent = name;
 }
 
 function toggleSidebar() {
@@ -4463,8 +4463,12 @@ async function initPurchaseForm() {
 }
 
 function purSubTab(view) {
+  const history = view === 'hist';
+  const navTab = history ? 'purHistory' : 'purchase';
+  _setTabActive(navTab);
+  document.getElementById('pageTitle').textContent = history ? 'PURCHASE HISTORY' : 'PURCHASE ORDER';
   document.getElementById('purTabForm').classList.toggle('active', view === 'form');
-  document.getElementById('purTabHist').classList.toggle('active', view === 'hist');
+  document.getElementById('purTabHist').classList.toggle('active', history);
   document.getElementById('purFormView').style.display = view === 'form' ? '' : 'none';
   document.getElementById('purHistView').style.display = view === 'hist' ? '' : 'none';
   if (view === 'hist') {

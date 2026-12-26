@@ -144,6 +144,7 @@
     .home-welcome { margin:0 0 20px; }
     .home-eyebrow { color:var(--accent); font-size:10px; font-weight:800; letter-spacing:.12em; margin-bottom:5px; }
     .home-welcome h2 { color:var(--text); font-size:25px; line-height:1.2; font-weight:800; }
+    .home-user-name { color:#5969c3; font-family:Georgia,'Times New Roman',serif; font-style:italic; font-weight:700; }
     .home-welcome p { color:var(--muted); font-size:13px; margin-top:5px; }
     .home-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
     .home-card {
@@ -769,6 +770,7 @@
       .home-welcome { margin-bottom:11px; }
       .home-eyebrow { font-size:9px; margin-bottom:3px; }
       .home-welcome h2 { font-size:19px; }
+      .home-user-name { font-size:1.08em; }
       .home-welcome p { font-size:12px; margin-top:3px; }
       .home-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
       .home-card { min-height:66px; gap:8px; padding:9px; border-radius:11px; }
