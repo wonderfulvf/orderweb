@@ -83,7 +83,10 @@
     </div>
   </aside>
   <main class="app-main">
-  <header class="page-header"><h1 id="pageTitle">SALES ORDER</h1></header>
+  <header class="page-header">
+    <button class="sidebar-toggle-btn" onclick="toggleSidebar()" aria-label="Close navigation" aria-expanded="true" id="sidebarToggleBtn">☰</button>
+    <h1 id="pageTitle">SALES ORDER</h1>
+  </header>
 
   <!-- ── ADMIN: PRICE FORM ─────────────────────────────────── -->
   <div class="screen" id="priceScreen">
@@ -1159,8 +1162,16 @@ function onLoginSuccess() {
 }
 
 function toggleSidebar() {
-  const open = document.getElementById('appScreen').classList.toggle('nav-open');
-  document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', String(open));
+  const app = document.getElementById('appScreen');
+  const isMobile = window.matchMedia('(max-width: 760px)').matches;
+  const open = isMobile
+    ? app.classList.toggle('nav-open')
+    : (app.classList.toggle('nav-collapsed'), !app.classList.contains('nav-collapsed'));
+  const label = open ? 'Close navigation' : 'Open navigation';
+  ['mobileMenuBtn', 'sidebarToggleBtn'].forEach(id => {
+    const btn = document.getElementById(id);
+    if (btn) { btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-label', label); }
+  });
 }
 function closeSidebar() {
   document.getElementById('appScreen').classList.remove('nav-open');

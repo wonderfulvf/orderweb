@@ -101,8 +101,11 @@
       width: 252px; flex: 0 0 252px; min-height: 100vh;
       position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column;
       background: #fbfbfe; border-right: 1px solid var(--border); padding: 20px 14px 14px;
-      z-index: 120;
+      z-index: 120; overflow:hidden; transition:width .22s ease, flex-basis .22s ease, padding .22s ease, border-width .22s ease;
     }
+    #appScreen.nav-collapsed .sidebar { width:0; flex-basis:0; padding-left:0; padding-right:0; border-right-width:0; }
+    .sidebar-toggle-btn { width:36px; height:36px; flex:0 0 36px; display:grid; place-items:center; margin-right:12px; border-radius:8px; border:1px solid var(--border); background:var(--card); font-size:19px; color:var(--text); }
+    .sidebar-toggle-btn:hover { color:var(--accent); border-color:var(--accent); }
     .brand { font-weight: 800; font-size: 19px; padding: 4px 10px 22px; white-space: nowrap; }
     .brand small { display: block; font-weight: 600; color: var(--muted); font-size: 11px; margin: 3px 0 0 30px; text-transform: uppercase; letter-spacing: .06em; }
     .topbar-tabs { display: flex; flex-direction: column; align-items: stretch; gap: 5px; flex: 1; overflow-y: auto; }
@@ -705,6 +708,7 @@
 
     @media (max-width: 760px) {
       #appScreen.active { display:block; }
+      .sidebar-toggle-btn { display:none; }
       .mobilebar {
         position:sticky; top:0; z-index:110; display:flex; align-items:center; gap:12px;
         height:54px; padding:0 14px; background:var(--card); border-bottom:1px solid var(--border);
