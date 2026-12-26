@@ -192,7 +192,6 @@
       grid-template-columns: 1fr 80px 1fr;
       gap: 10px;
     }
-    .meta-grid .field { min-width:0; }
     .field label {
       display: block;
       font-weight: 600;
@@ -210,7 +209,6 @@
       font-weight: 600;
       color: var(--text);
     }
-    .field input[type="date"] { min-width:0; max-width:100%; }
     .field input:focus { border-color: var(--accent); }
     .field input[readonly] { background: var(--bg); color: var(--muted); }
 
@@ -731,12 +729,8 @@
 
     /* ── Responsive ─────────────────────────────────────────── */
     @media (max-width: 400px) {
-      .meta-grid { grid-template-columns: minmax(0,1fr) 70px; }
+      .meta-grid { grid-template-columns: 1fr 70px; }
       .meta-grid .field:nth-child(3) { grid-column: 1 / -1; }
-    }
-    @media (min-width: 401px) and (max-width: 600px) {
-      .meta-grid { grid-template-columns:minmax(0,1fr) 70px; }
-      .meta-grid .field:nth-child(3) { grid-column:1 / -1; }
     }
 
     /* ── Batch toggle ────────────────────────────────────────── */
