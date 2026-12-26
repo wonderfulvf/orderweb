@@ -643,7 +643,8 @@
       border-radius: var(--r-sm);
     }
     .btn-primary:active { opacity: .85; }
-    .logout-confirm-modal { padding-bottom:22px; }
+    .logout-confirm-bg { align-items:center; padding:20px; }
+    .logout-confirm-modal { width:100%; max-width:380px; border-radius:14px; padding-bottom:22px; box-shadow:0 18px 50px rgba(20,25,45,.2); }
     .logout-confirm-copy { color:var(--muted); font-size:13px; line-height:1.5; margin:0 0 18px; }
     .logout-confirm-actions { display:flex; gap:10px; }
     .logout-confirm-actions button { flex:1; min-height:42px; padding:9px 12px; border-radius:9px; font-size:13px; font-weight:700; }
