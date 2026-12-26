@@ -55,11 +55,11 @@
 
   <div class="mobilebar">
     <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Open navigation" aria-expanded="false" id="mobileMenuBtn">☰</button>
-    <div class="brand"><img class="brand-logo" src="company-logo.png" alt="" />FreshTrack <small id="mobileRoleTag"></small></div>
+    <button class="brand" type="button" onclick="switchTab('home')" aria-label="Go to home"><img class="brand-logo" src="company-logo.png" alt="" />FreshTrack <small id="mobileRoleTag"></small></button>
   </div>
   <div class="sidebar-backdrop" onclick="closeSidebar()"></div>
   <aside class="sidebar" id="appSidebar" aria-label="Main navigation">
-    <div class="brand"><img class="brand-logo" src="company-logo.png" alt="" />FreshTrack <small id="roleTag"></small></div>
+    <button class="brand" type="button" onclick="switchTab('home')" aria-label="Go to home"><img class="brand-logo" src="company-logo.png" alt="" />FreshTrack <small id="roleTag"></small></button>
     <div class="topbar-tabs" id="topbarTabs" style="display:none">
       <button class="topbar-tab" id="tabPurchaseOrder" onclick="switchTab('purchase')" style="display:none"><span class="nav-icon">🧾</span><span class="nav-label">Purchase Order</span></button>
       <button class="topbar-tab" id="tabPurHistory" onclick="switchTab('purHistory')" style="display:none"><span class="nav-icon">🕘</span><span class="nav-label">Purchase History</span></button>
@@ -88,6 +88,17 @@
     <button class="sidebar-toggle-btn" onclick="toggleSidebar()" aria-label="Close navigation" aria-expanded="true" id="sidebarToggleBtn">☰</button>
     <h1 id="pageTitle">SALES ORDER</h1>
   </header>
+
+  <section class="screen home-screen" id="homeScreen" aria-labelledby="homeTitle">
+    <div class="home-wrap">
+      <div class="home-welcome">
+        <div class="home-eyebrow">FRESHTRACK WORKSPACE</div>
+        <h2 id="homeTitle">Welcome back</h2>
+        <p>Choose a section to get started.</p>
+      </div>
+      <div class="home-grid" id="homeCards" aria-label="Available sections"></div>
+    </div>
+  </section>
 
   <!-- ── ADMIN: PRICE FORM ─────────────────────────────────── -->
   <div class="screen" id="priceScreen">
@@ -1148,18 +1159,45 @@ function onLoginSuccess() {
 
   if (role === 'admin') {
     navIds.forEach(id => document.getElementById(id).style.display = '');
-    switchTab('order');
     initPriceForm();
   } else if (role === 'worker') {
     document.getElementById('tabStock').style.display = '';
-    switchTab('stock');
   } else {
     // Sales and account roles get sales pages, closing, and operation.
     ['tabSalesOrder','tabOrders','tabStock'].forEach(id => document.getElementById(id).style.display = '');
     document.getElementById('tabOperation').style.display = '';
-    switchTab('order');
     initOrderForm();
   }
+  renderHomeCards();
+  switchTab('home');
+}
+
+function renderHomeCards() {
+  const sections = [
+    { id:'tabPurchaseOrder', tab:'purchase', icon:'🧾', title:'Purchase Order', desc:'Create and send supplier orders.' },
+    { id:'tabPurHistory', tab:'purHistory', icon:'🕘', title:'Purchase History', desc:'Review previous purchases.' },
+    { id:'tabSalesOrder', tab:'order', icon:'🛒', title:'Sales Order', desc:'Prepare a customer order.' },
+    { id:'tabOrders', tab:'orders', icon:'📋', title:'Sales History', desc:'Find and review sales orders.' },
+    { id:'tabPlanning', tab:'planning', icon:'🗓️', title:'Planning', desc:'View daily delivery planning.' },
+    { id:'tabOperation', tab:'operation', icon:'📦', title:'Operation', desc:'Manage packing and dispatch.' },
+    { id:'tabStock', tab:'stock', icon:'📊', title:'Closing Stock', desc:'Check and update stock.' },
+    { id:'tabPrice', tab:'price', icon:'🏷️', title:'Price Update', desc:'Review and update prices.' },
+    { id:'tabAccount', tab:'account', icon:'🧮', title:'Account', desc:'Open account tools.' },
+    { id:'tabRack', tab:'rack', icon:'🧺', title:'Rack', desc:'Review rack records.' },
+  ];
+  const grid = document.getElementById('homeCards');
+  grid.innerHTML = sections.filter(item => {
+    const nav = document.getElementById(item.id);
+    return nav && nav.style.display !== 'none';
+  }).map(item => `
+    <button class="home-card" type="button" onclick="switchTab('${item.tab}')" aria-label="Open ${item.title}">
+      <span class="home-card-icon" aria-hidden="true">${item.icon}</span>
+      <span class="home-card-copy"><span class="home-card-title">${item.title}</span><span class="home-card-desc">${item.desc}</span></span>
+      <span class="home-card-arrow" aria-hidden="true">›</span>
+    </button>
+  `).join('');
+  const name = (S.user?.name || S.user?.id || 'there').trim().split(/\s+/)[0];
+  document.getElementById('homeTitle').textContent = `Welcome back, ${name}`;
 }
 
 function toggleSidebar() {
@@ -1198,8 +1236,10 @@ function _setTabActive(tab) {
 
 function switchTab(tab) {
   closeSidebar();
+  document.getElementById('appScreen').classList.toggle('home-active', tab === 'home');
   _setTabActive(tab);
   const pageTitles = {
+    home: 'HOME',
     order: 'SALES ORDER', orders: 'SALES HISTORY',
     purchase: 'PURCHASE ORDER', purHistory: 'PURCHASE HISTORY',
     planning: 'PLANNING', operation: 'OPERATION', stock: 'CLOSING STOCK',
@@ -1207,7 +1247,9 @@ function switchTab(tab) {
   };
   document.getElementById('pageTitle').textContent = pageTitles[tab] || '';
 
-  if (tab === 'order') {
+  if (tab === 'home') {
+    showScreen('homeScreen');
+  } else if (tab === 'order') {
     showScreen('orderScreen');
     if (!S.customers.length) initOrderForm();
   } else if (tab === 'orders') {
