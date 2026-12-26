@@ -51,7 +51,7 @@
       max-width: 380px;
     }
     .login-logo { text-align: center; margin-bottom: 24px; }
-    .login-logo .emoji { font-size: 48px; }
+    .login-brand-logo { display:block; width:72px; height:72px; object-fit:contain; margin:0 auto 8px; }
     .login-logo h1 { font-size: 24px; font-weight: 800; margin-top: 8px; }
     .login-logo p  { color: var(--muted); font-size: 13px; margin-top: 4px; }
     .login-card .field { margin-bottom: 16px; }
@@ -107,6 +107,7 @@
     .sidebar-toggle-btn { width:36px; height:36px; flex:0 0 36px; display:grid; place-items:center; margin-right:12px; border-radius:8px; border:1px solid var(--border); background:var(--card); font-size:19px; color:var(--text); }
     .sidebar-toggle-btn:hover { color:var(--accent); border-color:var(--accent); }
     .brand { font-weight: 800; font-size: 19px; padding: 4px 10px 22px; white-space: nowrap; }
+    .brand-logo { width:26px; height:26px; object-fit:contain; vertical-align:middle; margin-right:6px; }
     .brand small { display: block; font-weight: 600; color: var(--muted); font-size: 11px; margin: 3px 0 0 30px; text-transform: uppercase; letter-spacing: .06em; }
     .topbar-tabs { display: flex; flex-direction: column; align-items: stretch; gap: 5px; flex: 1; overflow-y: auto; }
     .topbar-tab {
