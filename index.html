@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-  <title>FreshTrack — Penang</title>
+  <title>WonderfulVF — Penang</title>
   <link rel="icon" href="company-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -24,7 +24,7 @@
   <div class="login-card">
     <div class="login-logo">
       <img class="login-brand-logo" src="company-logo.png" alt="Company logo" />
-      <h1>FreshTrack</h1>
+      <h1>WonderfulVF</h1>
       <p>Penang Operations</p>
     </div>
     <form id="loginForm" autocomplete="on" onsubmit="event.preventDefault();doLogin()">
@@ -55,11 +55,11 @@
 
   <div class="mobilebar">
     <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Open navigation" aria-expanded="false" id="mobileMenuBtn">☰</button>
-    <button class="brand" type="button" onclick="switchTab('home')" aria-label="Go to home"><img class="brand-logo" src="company-logo.png" alt="" />FreshTrack <small id="mobileRoleTag"></small></button>
+    <button class="brand" type="button" onclick="switchTab('home')" aria-label="Go to home"><img class="brand-logo" src="company-logo.png" alt="" />WonderfulVF <small id="mobileRoleTag"></small></button>
   </div>
   <div class="sidebar-backdrop" onclick="closeSidebar()"></div>
   <aside class="sidebar" id="appSidebar" aria-label="Main navigation">
-    <button class="brand" type="button" onclick="switchTab('home')" aria-label="Go to home"><img class="brand-logo" src="company-logo.png" alt="" />FreshTrack <small id="roleTag"></small></button>
+    <button class="brand" type="button" onclick="switchTab('home')" aria-label="Go to home"><img class="brand-logo" src="company-logo.png" alt="" />WonderfulVF <small id="roleTag"></small></button>
     <div class="topbar-tabs" id="topbarTabs" style="display:none">
       <button class="topbar-tab" id="tabPurchaseOrder" onclick="switchTab('purchase')" style="display:none"><span class="nav-icon">🧾</span><span class="nav-label">Purchase Order</span></button>
       <button class="topbar-tab" id="tabPurHistory" onclick="switchTab('purHistory')" style="display:none"><span class="nav-icon">🕘</span><span class="nav-label">Purchase History</span></button>
@@ -92,11 +92,15 @@
   <section class="screen home-screen" id="homeScreen" aria-labelledby="homeTitle">
     <div class="home-wrap">
       <div class="home-welcome">
-        <div class="home-eyebrow">FRESHTRACK WORKSPACE</div>
+        <div class="home-eyebrow">WONDERFULVF WORKSPACE</div>
         <h2 id="homeTitle">Welcome back</h2>
         <p>Choose a section to get started.</p>
       </div>
       <div class="home-grid" id="homeCards" aria-label="Available sections"></div>
+      <div class="home-actions" aria-label="Account actions">
+        <button class="home-action-btn" type="button" onclick="openModal('setupModal')"><span aria-hidden="true">⚙</span> Setup</button>
+        <button class="home-action-btn home-logout-btn" type="button" onclick="doLogout()"><span aria-hidden="true">↪</span> Log out</button>
+      </div>
     </div>
   </section>
 
@@ -517,7 +521,7 @@
       <div style="background:linear-gradient(135deg,#1a7a3c,#27ae60);padding:16px 18px 14px">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
           <img src="company-logo.png" alt="" style="width:24px;height:24px;object-fit:contain">
-          <span style="color:#fff;font-weight:800;font-size:16px;letter-spacing:0.3px">FreshTrack</span>
+          <span style="color:#fff;font-weight:800;font-size:16px;letter-spacing:0.3px">WonderfulVF</span>
           <span style="color:rgba(255,255,255,0.7);font-size:12px;margin-left:auto" id="spDate"></span>
         </div>
         <div style="color:rgba(255,255,255,0.9);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Closing Stock</div>
@@ -649,6 +653,20 @@
     </div>
     <div class="hint">After changing code, go to Deploy → Manage Deployments → ✏️ → New Version → Deploy.</div>
     <button class="btn-primary" style="margin-top:14px" onclick="saveConfig()">Save & Connect</button>
+  </div>
+</div>
+
+<div class="modal-bg hidden" id="logoutConfirmModal" onclick="if(event.target===this)closeModal('logoutConfirmModal')">
+  <div class="modal logout-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="logoutConfirmTitle">
+    <div class="modal-head">
+      <div class="modal-title" id="logoutConfirmTitle">Log out?</div>
+      <button class="modal-x" type="button" onclick="closeModal('logoutConfirmModal')" aria-label="Cancel logout">×</button>
+    </div>
+    <p class="logout-confirm-copy">Are you sure you want to log out of WonderfulVF?</p>
+    <div class="logout-confirm-actions">
+      <button class="logout-cancel-btn" type="button" onclick="closeModal('logoutConfirmModal')">Stay logged in</button>
+      <button class="logout-yes-btn" type="button" onclick="confirmLogout()">Log out</button>
+    </div>
   </div>
 </div>
 
@@ -1217,7 +1235,12 @@ function closeSidebar() {
   const btn = document.getElementById('mobileMenuBtn');
   if (btn) btn.setAttribute('aria-expanded', 'false');
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSidebar(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeSidebar();
+    closeModal('logoutConfirmModal');
+  }
+});
 
 function _setTabActive(tab) {
   document.querySelectorAll('.topbar-tab').forEach(el => {
@@ -1289,6 +1312,11 @@ function switchTab(tab) {
 }
 
 function doLogout() {
+  openModal('logoutConfirmModal');
+}
+
+function confirmLogout() {
+  closeModal('logoutConfirmModal');
   if (authToken) api({ action: 'logout' }).catch(() => {});
   authToken = '';
   S = { user:null, basePrices:{}, newPrices:{}, priceDate:today(), customers:[], selCust:null, custPrices:{}, custLoading:false, orderQty:{}, orderOverride:{}, custSearch:'', ddCursor:-1, overrideKey:null, editOrderRows:[], suppliers:[], selSupp:null, suppSearch:'', suppDDCursor:-1, purQty:{} };

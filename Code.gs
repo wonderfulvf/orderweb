@@ -1,5 +1,5 @@
 // ============================================================
-// FreshTrack — Google Apps Script Backend  v2.0
+// WonderfulVF — Google Apps Script Backend  v2.0
 // Penang Operations · Price & Order Management
 // ============================================================
 
@@ -1101,7 +1101,7 @@ function getPlanningData(p) {
 }
 
 // Debt collection ledger lives beside the debtor balances. The main debtor tab
-// stores the opening balance in a FreshTrack-managed column and live balance in N.
+// stores the opening balance in the managed opening-balance column and live balance in N.
 // Each daily row adds that day's order total and subtracts the amount actually collected.
 function _debtCollectionSheet(ss) {
   let sh = ss.getSheetByName('debt_collections');
@@ -1122,11 +1122,16 @@ function _getOpeningDebtBalances() {
 
   const headerWidth = Math.max(main.getLastColumn(), 14);
   const headers = main.getRange(1, 1, 1, headerWidth).getDisplayValues()[0];
-  let openingCol = headers.indexOf('FreshTrack Opening Balance') + 1;
+  let openingCol = headers.indexOf('WonderfulVF Opening Balance') + 1;
   const needsMigration = !openingCol;
   if (needsMigration) {
-    openingCol = headerWidth + 1;
-    main.getRange(1, openingCol).setValue('FreshTrack Opening Balance');
+    const legacyOpeningCol = headers.indexOf('FreshTrack Opening Balance') + 1;
+    if (legacyOpeningCol) {
+      openingCol = legacyOpeningCol;
+    } else {
+      openingCol = headerWidth + 1;
+    }
+    main.getRange(1, openingCol).setValue('WonderfulVF Opening Balance');
   }
 
   const count = main.getLastRow() - 1;
